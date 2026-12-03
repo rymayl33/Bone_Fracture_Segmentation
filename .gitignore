@@ -1,3 +1,63 @@
-FracAtlas/*
-__pycache__/*
-processed/checkpoints/*
+# Python cache
+__pycache__/ 
+*.pyc 
+.ipynb_checkpoints/
+
+# Datasets
+/FracAtlas 
+/processed 
+/flexray_data 
+/flexray_packed 
+/flexray_ssl 
+/data/
+
+# Training outputs
+/flexray_runs 
+/flexray_ssl_runs 
+/flexray_ssl_balanced_runs 
+/flexray_ssl_partial_runs 
+/flexray_supervised_control_runs 
+/flexray_*_smoke 
+/runs/
+
+# Generated model weights
+*.pt 
+*.pth 
+*.ckpt
+
+# Logs
+/output_logs/ 
+wandb/ 
+*.log
+
+# Backups
+*.bak
+/archive/
+
+# Root-level compatibility symlinks
+/fracture*.py 
+/fracture_protocol.slurm 
+/evaluate_flexray*.py 
+/evaluate_flexray*.slurm 
+/train_flexray*.slurm 
+/train_fracture*.yml 
+/prepare_*.py 
+/prepare_*.slurm 
+/package_fracatlas.slurm 
+/inspect_flexray.slurm 
+/test_ssl_dataset.* 
+/flexray_configs/ 
+/flexray*best_checkpoints.yml 
+/flexray*results.csv 
+/baseline.py 
+/flexray_baseline.py 
+/baseline_experiments.ipynb 
+/explore_FracAtlas.ipynb
+/consolidate_results.py
+
+# Redundant results symlinks
+/results/metrics/flexray_control_results.csv 
+/results/metrics/flexray_results.csv 
+/results/metrics/flexray_ssl_balanced_results.csv 
+/results/metrics/flexray_ssl_partial_results.csv
+/results/metrics/flexray_ssl_results.csv

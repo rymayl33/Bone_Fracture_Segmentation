@@ -1,0 +1,11 @@
+FracAtlas10:
+  epoch: 5
+  checkpoint: flexray_supervised_control_runs/FracAtlas10/20261202_232411-HJZB-72f05e6ceb4e2c1b3a1a2c8374e92a69/checkpoints/epoch_0004.pt
+
+FracAtlas20:
+  epoch: 15
+  checkpoint: flexray_supervised_control_runs/FracAtlas20/20261202_232411-KDG0-fd298fec16bce98f261b6123fe63df53/checkpoints/epoch_0014.pt
+
+FracAtlas30:
+  epoch: 15
+  checkpoint: flexray_supervised_control_runs/FracAtlas30/20261202_232421-WRUJ-d5cda3c058bc3972246a01313a5cbf86/checkpoints/epoch_0014.pt

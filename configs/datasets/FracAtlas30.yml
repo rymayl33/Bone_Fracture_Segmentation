@@ -1,0 +1,6 @@
+dataset_name: FracAtlas30 
+skip_subjects: null 
+stored_labels: 
+  0: background 
+  1: fracture
+protocol_label_aliases: {}

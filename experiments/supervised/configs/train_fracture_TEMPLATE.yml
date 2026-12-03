@@ -1,0 +1,82 @@
+# Template based on official examples/custom_dataset/train_custom.yml.
+# Requires a verified custom fracture protocol registered with FleXray.
+experiment:
+  _class: fxr.experiment.FleXrayTrainExperiment
+  seed: 42
+train:
+  epochs: 20
+  eval_freq: 1
+  normalization:
+    scheme: percentile_minmax
+    percentiles: [0.5, 99.5]
+    eps: 1.0e-8
+protocol:
+  name: fracture_binary
+  config_root: flexray_configs
+  model_labels:
+    names:
+      - background
+      - fracture
+augmentation:
+  presets:
+    Xray: base_light
+model:
+  _class: fxr.models.UNet
+  in_channels: 1
+  filters: [64, 128, 256, 512, 512, 720, 1024]
+  convs_per_block: 3
+  bottleneck_convs: null
+  skip_connections: true
+  dropout: 0.0
+  norm: instance
+  residual: true
+  norm_after_activation: true
+  upsample_align_corners: true
+  residual_projection: auto
+  residual_shortcut_norm: true
+data:
+  Xray:
+    FracAtlas100:
+      path: '?'
+      dataset_spec: '?'
+dataloader:
+  batch_size: 2
+  num_workers: 2
+  iters_per_epoch: 200
+  proportions:
+    FracAtlas100: 1
+optim:
+  _class: torch.optim.AdamW
+  lr: 0.0001
+  weight_decay: 0.0001
+loss_func:
+  _class: DatasetRoutedLoss
+  losses:
+    standard_seg:
+      _combo_class:
+        SoftDiceLoss:
+          _class: SoftDiceLoss
+          from_logits: true
+          batch_reduction: mean
+          mode: binary
+          ignore_background: true
+          ignore_empty_labels: true
+          weight: 1.0
+        CrossEntropyLoss:
+          _class: PixelCELoss
+          from_logits: true
+          batch_reduction: mean
+          mode: binary
+          ignore_background: false
+          ignore_empty_labels: false
+          weight: 1.0
+  dataset_losses:
+    FracAtlas100: standard_seg
+callbacks: {}
+log:
+  root: '?'
+  model_weights:
+    save_freq: 0
+  wandb:
+    project: fracatlas-flexray
+    mode: offline

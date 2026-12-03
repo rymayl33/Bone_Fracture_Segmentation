@@ -1,0 +1,9 @@
+FracAtlas10: 
+    epoch: 7 
+    checkpoint: flexray_ssl_balanced_runs/FracAtlas10/20261202_020609-TC8M-9b1a345ea4e8e4c35bdc854bef7f2dc5/checkpoints/epoch_0006.pt
+FracAtlas20: 
+    epoch: 4 
+    checkpoint: flexray_ssl_balanced_runs/FracAtlas20/20261202_021158-3JPC-a8b8c0919ecac0a7484f4aaf3885495f/checkpoints/epoch_0003.pt
+FracAtlas30: 
+    epoch: 9
+    checkpoint: flexray_ssl_balanced_runs/FracAtlas30/20261202_020627-OD1L-3a072cfd41ee89aed0586c20fdb6c4dc/checkpoints/epoch_0008.pt

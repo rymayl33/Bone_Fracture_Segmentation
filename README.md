@@ -70,6 +70,38 @@ examples are available.
 
 Preliminary results show inconsistent performance across the different annotation ratios. While the 100% and 30% experiments achieved measurable segmentation performance, the 10% and 20% experiments produced almost no overlap between predicted and ground-truth fracture masks. The cause of this variation is not yet clear and will require further investigation.
 
+### FleXray Supervised Fine-Tuning
+
+All models were initialized from pretrained FleXray weights
+with a replacement segmentation head and fine-tuned for
+20 epochs at a resolution of 256 × 256. Checkpoints were
+selected based on the highest validation positive Dice.
+
+| Labeled Data | Best Epoch | Dice | IoU | Pos. Dice | Pos. IoU | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10%  | 15 | 0.33567 | 0.32105 | 0.29411 | 0.21115 | 0.19709 | 0.34313 |
+| 20%  | 13 | 0.29006 | 0.27259 | 0.35933 | 0.26014 | 0.18326 | 0.45698 |
+| 30%  | 11 | 0.30730 | 0.28962 | 0.37385 | 0.27350 | 0.20370 | 0.44699 |
+| 100% | 20 | 0.41070 | 0.39167 | 0.46999 | 0.36200 | 0.31058 | 0.46591 |
+
+### FleXray Supervised Fine-Tuning — Test Results
+
+| Metric | 10% Labeled | 20% Labeled | 30% Labeled | 100% Labeled |
+|---|---:|---:|---:|---:|
+| Best Epoch | 15 | 13 | 11 | 20 |
+| Loss ↓ | 0.12683 | 0.10548 | 0.10415 | **0.09280** |
+| Dice ↑ | 0.35691 | 0.28645 | 0.30815 | **0.41842** |
+| IoU ↑ | 0.34340 | 0.26927 | 0.29124 | **0.40029** |
+| Positive Dice ↑ | 0.28507 | 0.38515 | 0.37866 | **0.42119** |
+| Positive IoU ↑ | 0.20837 | 0.28760 | 0.28268 | **0.31831** |
+| Precision ↑ | 0.16084 | 0.15539 | 0.18074 | **0.26253** |
+| Recall ↑ | 0.31167 | **0.46874** | 0.45129 | 0.44137 |
+
+All models were fine-tuned for 20 epochs from pretrained FleXray weights.
+Checkpoints were selected based on the highest validation positive Dice
+and evaluated on the held-out test set of 613 images.
+Bold values indicate the best performance for each metric.
+
 ## Next Steps
 
 - **Semi-Supervised Experiments:** Implement and evaluate semi-supervised learning approaches using the remaining unlabeled training images. Compare performance against fully supervised baselines across different labeled-data ratios (10%, 20%, and 30%).
