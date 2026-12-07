@@ -11,6 +11,8 @@ RATIOS = {
     "supervised": [10, 20, 30, 100],
     "supervised_control": [10, 20, 30],
     "ssl_standard": [10, 20, 30],
+    "ssl_balanced": [10, 20, 30],
+    "ssl_partial": [10, 20, 30],
 }
 
 EXPERIMENT_DIR = ROOT / "experiments/multiseed"
@@ -32,6 +34,12 @@ def get_source_config(method, ratio):
 
     elif method == "ssl_standard":
         filename = f"train_fracture_ssl{ratio}.yml"
+
+    elif method == "ssl_balanced":
+        filename = f"train_fracture_ssl_balanced{ratio}.yml"
+
+    elif method == "ssl_partial":
+        filename = f"train_fracture_ssl_partial{ratio}.yml"
 
     else:
         raise ValueError(method)
@@ -119,11 +127,34 @@ def generate_configs(method, ratios):
     return len(rows)
 
 
-total = 0
+if __name__ == "__main__":
+    import argparse
 
-for method, ratios in RATIOS.items():
-    total += generate_configs(method, ratios)
+    parser = argparse.ArgumentParser()
 
-assert total == 50
+    parser.add_argument(
+        "methods",
+        nargs="*",
+        choices=list(RATIOS),
+    )
 
-print(f"\nSuccessfully generated {total} configurations")
+    args = parser.parse_args()
+
+    methods = args.methods or list(RATIOS)
+
+    total = 0
+
+    for method in methods:
+        total += generate_configs(
+            method,
+            RATIOS[method],
+        )
+
+    expected = sum(
+        len(SEEDS) * len(RATIOS[method])
+        for method in methods
+    )
+
+    assert total == expected
+
+    print(f"\nSuccessfully generated {total} configurations")

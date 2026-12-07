@@ -61,3 +61,4 @@ wandb/
 /results/metrics/flexray_ssl_balanced_results.csv 
 /results/metrics/flexray_ssl_partial_results.csv
 /results/metrics/flexray_ssl_results.csv
+results/predictions/**/*.npz

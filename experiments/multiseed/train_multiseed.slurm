@@ -16,7 +16,7 @@ source ~/flexray_env/bin/activate
 
 cd ~/Bone_Fracture_Segmentation
 
-export PYTHONPATH="$PWD/common:$PWD:${PYTHONPATH:-}"
+export PYTHONPATH="$PWD/common:$PWD:$PWD/experiments/ssl_standard:$PWD/experiments/ssl_balanced:$PWD/experiments/ssl_partial:${PYTHONPATH:-}"
 export PYTHONUNBUFFERED=1
 
 export OPENBLAS_NUM_THREADS=1
@@ -53,7 +53,7 @@ if [[ "$METHOD" == "supervised" ]]; then
 
     fxr-train "$CONFIG" --init-from VictorButoi/flexray --replace-head --device cuda --smoke-data
 
-elif [[ "$METHOD" == "supervised_control" || "$METHOD" == "ssl_standard" ]]; then
+elif [[ "$METHOD" == "supervised_control" || "$METHOD" == "ssl_standard" || "$METHOD" == "ssl_balanced" || "$METHOD" == "ssl_partial" ]]; then
 
     CHECKPOINT_MANIFEST="results/multiseed/supervised_best_checkpoints.yml"
 

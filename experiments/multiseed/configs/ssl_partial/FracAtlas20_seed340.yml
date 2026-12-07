@@ -1,0 +1,99 @@
+experiment:
+  _class: fracture_ssl_partial_experiment.FracturePartialSSLExperiment
+  seed: 340
+train:
+  epochs: 20
+  eval_freq: 1
+  normalization:
+    scheme: percentile_minmax
+    percentiles:
+    - 0.5
+    - 99.5
+    eps: 1.0e-08
+  ema:
+    enabled: true
+    decay: 0.99
+    start_after_steps: 0
+    update_every: 1
+protocol:
+  name: fracture_binary
+  config_root: /home/ry474630/Bone_Fracture_Segmentation/flexray_configs
+  model_labels:
+    names:
+    - background
+    - fracture
+augmentation:
+  presets:
+    Xray: Xray_base
+model:
+  _class: fxr.models.UNet
+  in_channels: 1
+  filters:
+  - 64
+  - 128
+  - 256
+  - 512
+  - 512
+  - 720
+  - 1024
+  convs_per_block: 3
+  bottleneck_convs: null
+  skip_connections: true
+  dropout: 0.0
+  norm: instance
+  residual: true
+  norm_after_activation: true
+  upsample_align_corners: true
+  residual_projection: auto
+  residual_shortcut_norm: true
+data:
+  Xray:
+    FracAtlas20:
+      path: /home/ry474630/Bone_Fracture_Segmentation/flexray_packed/FracAtlas20
+      dataset_spec: /home/ry474630/Bone_Fracture_Segmentation/flexray_configs/datasets/FracAtlas20.yml
+dataloader:
+  batch_size: 2
+  num_workers: 0
+  iters_per_epoch: 286
+  proportions:
+    FracAtlas20: 1.0
+  Xray: {}
+optim:
+  _class: torch.optim.AdamW
+  lr: 0.0003
+  weight_decay: 0.0001
+  fused: true
+  lr_scheduler:
+    _class: torch.optim.lr_scheduler.CosineAnnealingLR
+    interval: epoch
+loss_func:
+  _class: DatasetRoutedLoss
+  losses:
+    standard_seg:
+      _combo_class:
+        SoftDiceLoss:
+          _class: SoftDiceLoss
+          from_logits: true
+          batch_reduction: mean
+          mode: binary
+          ignore_background: true
+          ignore_empty_labels: true
+          weight: 1.0
+        CrossEntropyLoss:
+          _class: PixelCELoss
+          from_logits: true
+          batch_reduction: mean
+          mode: binary
+          ignore_background: false
+          ignore_empty_labels: false
+          weight: 1.0
+  dataset_losses:
+    FracAtlas20: standard_seg
+callbacks: {}
+log:
+  root: /lustre/fs1/home/ry474630/Bone_Fracture_Segmentation/runs/multiseed/ssl_partial/FracAtlas20_seed340
+  model_weights:
+    save_freq: 1
+  wandb:
+    project: fracatlas-multiseed-ssl_partial
+    mode: offline
