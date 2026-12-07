@@ -1,0 +1,4 @@
+method,ratio,seed,run_name,best_epoch,criterion,threshold,val_positive_dice,val_dice
+supervised_control,10,42,FracAtlas10_seed42,11,default,0.5,0.31208434379525335,0.20995939854125026
+supervised_control,10,42,FracAtlas10_seed42,11,best_positive_dice,0.2,0.3470603303844011,0.08887849423323965
+supervised_control,10,42,FracAtlas10_seed42,11,best_overall_dice,0.95,0.2030916152698506,0.5969557838831975

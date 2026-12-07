@@ -1,0 +1,3 @@
+run_id,run_name,learning_rate,dice_weight,bce_weight,config,epochs_completed,best_epoch,loss,dice,iou,positive_dice,positive_iou,precision,recall
+1,grid_01,1e-05,2.0,1.0,experiments/grid_search/configs/grid_01.yml,20,17,0.19296,0.29059,0.2713,0.39935,0.28987,0.24768,0.45569
+0,grid_00,1e-05,1.0,1.0,experiments/grid_search/configs/grid_00.yml,20,17,0.10091,0.36412,0.34524,0.39082,0.28362,0.27766,0.43502

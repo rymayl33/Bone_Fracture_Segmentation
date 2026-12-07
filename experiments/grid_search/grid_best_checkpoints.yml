@@ -1,0 +1,19 @@
+grid_08:
+  epoch: 17
+  checkpoint: runs/grid_search/grid_08/20261203_050241-PVZ0-c8f93fa3c21c9b148dd10191e49fae1c/checkpoints/epoch_0016.pt
+  expected_val_dice: 0.49395
+
+grid_09:
+  epoch: 20
+  checkpoint: runs/grid_search/grid_09/20261203_055501-RVJ8-982c9b98dd58e3634ab3fad8ab73534c/checkpoints/epoch_0019.pt
+  expected_val_dice: 0.49301
+
+grid_06:
+  epoch: 13
+  checkpoint: runs/grid_search/grid_06/20261203_194133-PIKU-7231554234e676b130eb6dbabe0eb1a2/checkpoints/epoch_0012.pt
+  expected_val_dice: 0.47942
+
+grid_03:
+  epoch: 18
+  checkpoint: runs/grid_search/grid_03/20261203_021712-UOKR-b5d344cda46d06f040a5d6d863852829/checkpoints/epoch_0017.pt
+  expected_val_dice: 0.46444

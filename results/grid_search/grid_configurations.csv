@@ -1,0 +1,13 @@
+run_id,run_name,learning_rate,dice_weight,bce_weight,config
+0,grid_00,1e-05,1.0,1.0,experiments/grid_search/configs/grid_00.yml
+1,grid_01,1e-05,2.0,1.0,experiments/grid_search/configs/grid_01.yml
+2,grid_02,1e-05,5.0,1.0,experiments/grid_search/configs/grid_02.yml
+3,grid_03,5e-05,1.0,1.0,experiments/grid_search/configs/grid_03.yml
+4,grid_04,5e-05,2.0,1.0,experiments/grid_search/configs/grid_04.yml
+5,grid_05,5e-05,5.0,1.0,experiments/grid_search/configs/grid_05.yml
+6,grid_06,0.0001,1.0,1.0,experiments/grid_search/configs/grid_06.yml
+7,grid_07,0.0001,2.0,1.0,experiments/grid_search/configs/grid_07.yml
+8,grid_08,0.0001,5.0,1.0,experiments/grid_search/configs/grid_08.yml
+9,grid_09,0.0003,1.0,1.0,experiments/grid_search/configs/grid_09.yml
+10,grid_10,0.0003,2.0,1.0,experiments/grid_search/configs/grid_10.yml
+11,grid_11,0.0003,5.0,1.0,experiments/grid_search/configs/grid_11.yml

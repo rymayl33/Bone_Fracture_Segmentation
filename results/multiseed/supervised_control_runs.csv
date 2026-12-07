@@ -1,0 +1,16 @@
+task_id,ratio,seed,run_name,config
+0,10,42,FracAtlas10_seed42,experiments/multiseed/configs/supervised_control/FracAtlas10_seed42.yml
+1,20,42,FracAtlas20_seed42,experiments/multiseed/configs/supervised_control/FracAtlas20_seed42.yml
+2,30,42,FracAtlas30_seed42,experiments/multiseed/configs/supervised_control/FracAtlas30_seed42.yml
+3,10,123,FracAtlas10_seed123,experiments/multiseed/configs/supervised_control/FracAtlas10_seed123.yml
+4,20,123,FracAtlas20_seed123,experiments/multiseed/configs/supervised_control/FracAtlas20_seed123.yml
+5,30,123,FracAtlas30_seed123,experiments/multiseed/configs/supervised_control/FracAtlas30_seed123.yml
+6,10,2026,FracAtlas10_seed2026,experiments/multiseed/configs/supervised_control/FracAtlas10_seed2026.yml
+7,20,2026,FracAtlas20_seed2026,experiments/multiseed/configs/supervised_control/FracAtlas20_seed2026.yml
+8,30,2026,FracAtlas30_seed2026,experiments/multiseed/configs/supervised_control/FracAtlas30_seed2026.yml
+9,10,340,FracAtlas10_seed340,experiments/multiseed/configs/supervised_control/FracAtlas10_seed340.yml
+10,20,340,FracAtlas20_seed340,experiments/multiseed/configs/supervised_control/FracAtlas20_seed340.yml
+11,30,340,FracAtlas30_seed340,experiments/multiseed/configs/supervised_control/FracAtlas30_seed340.yml
+12,10,1337,FracAtlas10_seed1337,experiments/multiseed/configs/supervised_control/FracAtlas10_seed1337.yml
+13,20,1337,FracAtlas20_seed1337,experiments/multiseed/configs/supervised_control/FracAtlas20_seed1337.yml
+14,30,1337,FracAtlas30_seed1337,experiments/multiseed/configs/supervised_control/FracAtlas30_seed1337.yml

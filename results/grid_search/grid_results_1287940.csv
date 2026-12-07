@@ -1,0 +1,10 @@
+run_id,run_name,learning_rate,dice_weight,bce_weight,config,epochs_completed,best_epoch,loss,dice,iou,positive_dice,positive_iou,precision,recall
+8,grid_08,0.0001,5.0,1.0,experiments/grid_search/configs/grid_08.yml,20,17,0.41043,0.20937,0.18928,0.49395,0.37992,0.22638,0.51125
+9,grid_09,0.0003,1.0,1.0,experiments/grid_search/configs/grid_09.yml,20,20,0.08356,0.27283,0.25216,0.49301,0.37567,0.26697,0.47936
+5,grid_05,5e-05,5.0,1.0,experiments/grid_search/configs/grid_05.yml,20,12,0.40806,0.09773,0.07625,0.48991,0.36799,0.15164,0.53137
+11,grid_11,0.0003,5.0,1.0,experiments/grid_search/configs/grid_11.yml,20,20,0.40672,0.0941,0.07323,0.4878,0.36935,0.15898,0.51011
+7,grid_07,0.0001,2.0,1.0,experiments/grid_search/configs/grid_07.yml,20,16,0.16386,0.3154,0.295,0.48462,0.36886,0.26858,0.46854
+4,grid_04,5e-05,2.0,1.0,experiments/grid_search/configs/grid_04.yml,20,15,0.16891,0.25014,0.23056,0.47533,0.36419,0.24029,0.48299
+10,grid_10,0.0003,2.0,1.0,experiments/grid_search/configs/grid_10.yml,20,14,0.17327,0.14467,0.1245,0.46926,0.35478,0.18408,0.53997
+3,grid_03,5e-05,1.0,1.0,experiments/grid_search/configs/grid_03.yml,20,18,0.0887,0.43745,0.41771,0.46444,0.35238,0.3236,0.4783
+2,grid_02,1e-05,5.0,1.0,experiments/grid_search/configs/grid_02.yml,20,17,0.46496,0.21695,0.19718,0.41657,0.30437,0.22209,0.48358
