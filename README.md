@@ -1,111 +1,83 @@
-# Bone Fracture Segmentation – Research Update
+# Exploring Limited Supervision for Bone Fracture Segmentation in Radiographs
 
-## Data Processing
+## Overview
 
-- **Dataset:** FracAtlas
-- Processed the original dataset into a format suitable for binary fracture segmentation.
-- Removed one image due to an image dimension mismatch between the image and its annotation.
-- Generated binary segmentation masks from the provided COCO annotations.
-- Created training, validation, and test splits:
-  - **Training:** 2,856 images (502 fracture-positive)
-  - **Validation:** 613 images (108 fracture-positive)
-  - **Testing:** 613 images (108 fracture-positive)
-- The resulting dataset contains 4,082 images, including 718 fracture-positive images and 3,364 fracture-negative images.
+This project investigates bone fracture segmentation under limited supervision using the pretrained [FleXray](https://github.com/VictorButoi/FleXray) model and the [FracAtlas](https://github.com/XLR8-07/FracAtlas) dataset.
 
-## Baselines
+Experiments evaluate supervised fine-tuning with 10%, 20%, 30%, and 100% of the available training labels, along with three semi-supervised learning (SSL) strategies:
 
-### Model Configuration
+- Standard SSL
+- Balanced SSL
+- Partially balanced SSL
 
-- **Architecture:** U-Net with a ResNet-18 encoder
-- **Encoder initialization:** ImageNet-pretrained weights
-- **Input:** Single-channel grayscale X-rays
-- **Output:** Binary fracture segmentation mask
-- **Loss function:** Binary Cross-Entropy + Dice Loss
-- **Optimizer:** AdamW
-- **Learning rate:** 1e-4
-- **Weight decay:** 1e-4
-- **Training:** Up to 30 epochs, with early stopping based on validation performance.
+Each SSL method is compared against a matched supervised control. Final experiments are repeated across five random seeds.
 
-### Evaluation Metrics
+## Repository Structure
 
-The baseline is evaluated using the following metrics:
-- **Overall Dice:** Dice score averaged across all validation images.
-- **Fracture-Positive Dice:** Dice score averaged only across images containing fractures.
-- **IoU:** Intersection over Union.
-- **Fracture-Positive IoU:** Intersection over Union averaged only across images containing fractures.
-- **Precision:** Proportion of predicted fracture pixels that overlap with ground-truth fracture pixels.
-- **Recall:** Proportion of ground-truth fracture pixels recovered by the model.
+```text
+common/          Shared experiment classes, metrics, and datasets
+configs/         Custom FleXray dataset and protocol configurations
+data/processed/  Dataset splits and labeled subsets
+experiments/     Training and evaluation code
+notebooks/       Dataset exploration and qualitative analysis
+results/         Experimental results and figures
+scripts/         Data preparation and analysis scripts
+```
 
-Fracture-positive Dice and IoU are reported separately because the dataset is imbalanced, with far more fracture-negative than fracture-positive images.
+## Installation
 
-### Limited Annotation Experiments
+Experiments were conducted using Python 3.11, FleXray 1.0.2, and CUDA-enabled PyTorch.
 
-To investigate the effectiveness of semi-supervised learning when pixel-level
-annotations are limited, experiments will simulate scenarios in which only a
-small proportion of the training dataset has segmentation annotations.
+```bash
+pip install "flexray[train]==1.0.2"
+pip install numpy pandas pillow pyyaml matplotlib
+```
 
-The following labeled-data ratios will be evaluated:
+Refer to the official FleXray documentation for additional information:
 
-- 10% labeled data
-- 20% labeled data
-- 30% labeled data
-- 100% labeled data
+- [Dataset Preparation](https://github.com/VictorButoi/FleXray/blob/main/docs/datasets.md)
+- [Protocols](https://github.com/VictorButoi/FleXray/blob/main/docs/protocols.md)
+- [Training](https://github.com/VictorButoi/FleXray/blob/main/docs/training.md)
 
-For semi-supervised experiments, the remaining training images will be used
-as unlabeled data. Supervised and semi-supervised approaches will use identical
-labeled subsets to ensure fair comparisons.
+## Experiments
 
-The primary objective is to determine whether unlabeled images can improve
-fracture segmentation performance when only a limited number of annotated
-examples are available.
+1. Download FracAtlas and prepare the datasets using `scripts/data_preparation/`.
+2. Run the hyperparameter search in `experiments/grid_search/`.
+3. Train and evaluate the supervised and SSL models using `experiments/multiseed/`.
+4. Aggregate the results and generate figures.
 
-### Baseline Results
+Training scripts were developed for the UCF Newton computing cluster using Slurm. Local paths and environment settings must be adjusted before running.
 
-| Labeled Data | Overall Dice | Fracture-Positive Dice |  Overall IoU  | Fracture-Positive IoU | Precision | Recall |
-| ------------ | ------------ | ---------------------- | ------------- | --------------------- | --------- | ------ |
-| 100%         | 0.2869       | 0.3508                 | 0.2699        | 0.2544                | 0.1536    | 0.3997 |
-| 30%          | 0.5577       | 0.2768                 | 0.5447        | 0.2027                | 0.2641    | 0.2645 |
-| 20%          | 0.1975       | 0.0006                 | 0.1974        | 0.0003                | 0.0031    | 0.0004 |
-| 10%          | 7.7 x 10<sup>-7</sup> | 4.4 x 10<sup>-6</sup> | 3.9 x 10<sup>-7</sup> | 2.2 x 10<sup>-6</sup> | 1.9 x 10<sup>-6</sup> | 7.6 x 10<sup>-6</sup> |
+Datasets, model checkpoints, and raw predictions are not included in this repository.
 
-Preliminary results show inconsistent performance across the different annotation ratios. While the 100% and 30% experiments achieved measurable segmentation performance, the 10% and 20% experiments produced almost no overlap between predicted and ground-truth fracture masks. The cause of this variation is not yet clear and will require further investigation.
+## Results
 
-### FleXray Supervised Fine-Tuning
+Mean test positive Dice (%) ± standard deviation across five seeds using validation-selected prediction thresholds.
 
-All models were initialized from pretrained FleXray weights
-with a replacement segmentation head and fine-tuned for
-20 epochs at a resolution of 256 × 256. Checkpoints were
-selected based on the highest validation positive Dice.
-
-| Labeled Data | Best Epoch | Dice | IoU | Pos. Dice | Pos. IoU | Precision | Recall |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 10%  | 15 | 0.33567 | 0.32105 | 0.29411 | 0.21115 | 0.19709 | 0.34313 |
-| 20%  | 13 | 0.29006 | 0.27259 | 0.35933 | 0.26014 | 0.18326 | 0.45698 |
-| 30%  | 11 | 0.30730 | 0.28962 | 0.37385 | 0.27350 | 0.20370 | 0.44699 |
-| 100% | 20 | 0.41070 | 0.39167 | 0.46999 | 0.36200 | 0.31058 | 0.46591 |
-
-### FleXray Supervised Fine-Tuning — Test Results
-
-| Metric | 10% Labeled | 20% Labeled | 30% Labeled | 100% Labeled |
+| Method | 10% | 20% | 30% | 100% |
 |---|---:|---:|---:|---:|
-| Best Epoch | 15 | 13 | 11 | 20 |
-| Loss ↓ | 0.12683 | 0.10548 | 0.10415 | **0.09280** |
-| Dice ↑ | 0.35691 | 0.28645 | 0.30815 | **0.41842** |
-| IoU ↑ | 0.34340 | 0.26927 | 0.29124 | **0.40029** |
-| Positive Dice ↑ | 0.28507 | 0.38515 | 0.37866 | **0.42119** |
-| Positive IoU ↑ | 0.20837 | 0.28760 | 0.28268 | **0.31831** |
-| Precision ↑ | 0.16084 | 0.15539 | 0.18074 | **0.26253** |
-| Recall ↑ | 0.31167 | **0.46874** | 0.45129 | 0.44137 |
+| Supervised | 31.58 ± 2.09 | **38.58 ± 1.03** | 38.10 ± 3.09 | 46.11 ± 1.79 |
+| Supervised Control | 32.52 ± 1.79 | 38.41 ± 1.67 | **38.60 ± 1.36** | — |
+| Standard SSL | 31.33 ± 1.02 | 38.28 ± 2.44 | 38.14 ± 1.70 | — |
+| Balanced SSL | 30.45 ± 1.27 | 35.82 ± 0.89 | 36.43 ± 1.58 | — |
+| Partially Balanced SSL | **32.70 ± 1.80** | 36.95 ± 1.19 | 37.75 ± 1.69 | — |
 
-All models were fine-tuned for 20 epochs from pretrained FleXray weights.
-Checkpoints were selected based on the highest validation positive Dice
-and evaluated on the held-out test set of 613 images.
-Bold values indicate the best performance for each metric.
+Using 20% of the training labels retains approximately 83.7% of fully supervised positive Dice. None of the tested SSL methods consistently outperform their matched supervised controls.
 
-## Next Steps
+![Label Efficiency](results/figures/label_efficiency_best_positive_dice.png)
 
-- **Semi-Supervised Experiments:** Implement and evaluate semi-supervised learning approaches using the remaining unlabeled training images. Compare performance against fully supervised baselines across different labeled-data ratios (10%, 20%, and 30%).
+### Qualitative Results
 
-- **Cross-Dataset Generalization:** Investigate whether incorporating additional fracture X-ray datasets as unlabeled training data can improve segmentation performance and generalization. Evaluate models on a separate dataset to assess their ability to generalize across differences in imaging sources, patient populations, and annotation conventions.
+![Qualitative Results](results/figures/qualitative/qualitative_examples.png)
 
-- **Cross-Anatomical Generalization:** Investigate whether unlabeled images from previously unseen anatomical regions can improve fracture segmentation through unsupervised domain adaptation. For example, train using labeled hand X-rays alongside unlabeled hip X-rays, then evaluate performance on a separate labeled hip test set. This will assess whether the model can adapt to new anatomical regions without requiring additional pixel-level annotations.
+Complete experimental results are available in `results/`.
+
+## Visualization
+
+Generate the quantitative figures from the provided results:
+
+```bash
+python scripts/analysis/generate_report_figures.py
+```
+
+Qualitative analysis is available in `notebooks/qualitative_results.ipynb`.
