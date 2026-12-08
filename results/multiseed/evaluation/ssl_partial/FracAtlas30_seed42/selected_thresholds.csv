@@ -1,0 +1,4 @@
+method,ratio,seed,run_name,best_epoch,criterion,threshold,val_positive_dice,val_dice
+ssl_partial,30,42,FracAtlas30_seed42,4,default,0.5,0.36305037821075203,0.06722584202207307
+ssl_partial,30,42,FracAtlas30_seed42,4,best_positive_dice,0.3,0.36768235593795695,0.06477927344357415
+ssl_partial,30,42,FracAtlas30_seed42,4,best_overall_dice,0.95,0.2577647997842139,0.22649037610312903

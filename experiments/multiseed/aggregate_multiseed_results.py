@@ -10,7 +10,23 @@ METHODS = [
     "supervised",
     "supervised_control",
     "ssl_standard",
+    "ssl_balanced",
+    "ssl_partial",
 ]
+
+SSL_METHODS = [
+    "ssl_standard",
+    "ssl_balanced",
+    "ssl_partial",
+]
+
+CRITERIA = [
+    "default",
+    "best_positive_dice",
+    "best_overall_dice",
+]
+
+SEEDS = [42, 123, 2026, 340, 1337]
 
 METRICS = [
     "dice",
@@ -66,19 +82,20 @@ test = collect("test_results.csv")
 validation = collect("validation_threshold_sweep.csv")
 selections = collect("selected_thresholds.csv")
 
-assert len(test) == 150, (
-    f"Expected 150 test rows, found {len(test)}"
+assert len(test) == 240, (
+    f"Expected 240 test rows, found {len(test)}"
 )
 
-assert len(validation) == 750, (
-    f"Expected 750 validation rows, found {len(validation)}"
+assert len(validation) == 1200, (
+    f"Expected 1200 validation rows, found {len(validation)}"
 )
 
-assert len(selections) == 150
+assert len(selections) == 240
 
 write_csv(ROOT / "test_results.csv", test)
 write_csv(ROOT / "validation_threshold_sweep.csv", validation)
 write_csv(ROOT / "selected_thresholds.csv", selections)
+
 
 # --------------------------------------------------
 # Aggregate across seeds
@@ -95,17 +112,18 @@ for row in test:
 
     groups[key].append(row)
 
-assert len(groups) == 30
+assert len(groups) == 48
 
 aggregate = []
 
 for (criterion, ratio, method), rows in sorted(
     groups.items()
 ):
+
     seeds = {int(row["seed"]) for row in rows}
 
     assert len(rows) == 5
-    assert seeds == {42, 123, 2026, 340, 1337}
+    assert seeds == set(SEEDS)
 
     summary = {
         "criterion": criterion,
@@ -127,6 +145,7 @@ for (criterion, ratio, method), rows in sorted(
 
 write_csv(ROOT / "aggregate_results.csv", aggregate)
 
+
 # --------------------------------------------------
 # Paired SSL vs. supervised control
 # --------------------------------------------------
@@ -141,42 +160,46 @@ lookup = {
     for row in test
 }
 
+assert len(lookup) == 240
+
 paired = []
 
-for criterion in [
-    "default",
-    "best_positive_dice",
-    "best_overall_dice",
-]:
+for criterion in CRITERIA:
     for ratio in [10, 20, 30]:
-        for seed in [42, 123, 2026, 340, 1337]:
+        for seed in SEEDS:
+            for method in SSL_METHODS:
 
-            ssl = lookup[
-                criterion, ratio, seed, "ssl_standard"
-            ]
+                ssl = lookup[
+                    criterion, ratio, seed, method
+                ]
 
-            control = lookup[
-                criterion, ratio, seed, "supervised_control"
-            ]
+                control = lookup[
+                    criterion, ratio, seed,
+                    "supervised_control"
+                ]
 
-            row = {
-                "criterion": criterion,
-                "ratio": ratio,
-                "seed": seed,
-            }
+                row = {
+                    "criterion": criterion,
+                    "ratio": ratio,
+                    "seed": seed,
+                    "method": method,
+                }
 
-            for metric in METRICS:
-                if metric == "threshold":
-                    continue
+                for metric in METRICS:
+                    if metric == "threshold":
+                        continue
 
-                row[f"{metric}_delta"] = (
-                    float(ssl[metric])
-                    - float(control[metric])
-                )
+                    row[f"{metric}_delta"] = (
+                        float(ssl[metric])
+                        - float(control[metric])
+                    )
 
-            paired.append(row)
+                paired.append(row)
+
+assert len(paired) == 135
 
 write_csv(ROOT / "paired_improvements.csv", paired)
+
 
 # --------------------------------------------------
 # Summarize paired differences
@@ -185,17 +208,29 @@ write_csv(ROOT / "paired_improvements.csv", paired)
 paired_groups = defaultdict(list)
 
 for row in paired:
-    key = row["criterion"], row["ratio"]
+    key = (
+        row["criterion"],
+        row["ratio"],
+        row["method"],
+    )
+
     paired_groups[key].append(row)
+
+assert len(paired_groups) == 27
 
 paired_summary = []
 
-for (criterion, ratio), rows in sorted(
+for (criterion, ratio, method), rows in sorted(
     paired_groups.items()
 ):
+
+    assert len(rows) == 5
+    assert {row["seed"] for row in rows} == set(SEEDS)
+
     summary = {
         "criterion": criterion,
         "ratio": ratio,
+        "method": method,
         "n_seeds": len(rows),
     }
 
@@ -222,6 +257,7 @@ write_csv(
     ROOT / "paired_summary.csv",
     paired_summary,
 )
+
 
 # --------------------------------------------------
 # Print main results
@@ -259,9 +295,11 @@ for criterion in ["default", "best_positive_dice"]:
             f"{fmt('recall'):>18}"
         )
 
+
 print("\n===== Paired SSL improvements =====")
 
 for row in paired_summary:
+
     if row["criterion"] == "best_overall_dice":
         continue
 
@@ -270,6 +308,7 @@ for row in paired_summary:
 
     print(
         f"{row['criterion']:>20} "
+        f"{row['method']:>15} "
         f"{row['ratio']:>3}%: "
         f"{m:+.2f} +/- {s:.2f} pp | "
         f"Improved seeds: {row['improved_seeds']}/5"

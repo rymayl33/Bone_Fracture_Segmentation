@@ -1,0 +1,16 @@
+run_name,ratio,seed,epoch,loss,dice,iou,positive_dice,positive_iou,precision,recall,checkpoint
+FracAtlas10_seed42,10,42,5,0.12118,0.06992,0.05281,0.33205,0.23495,0.07443,0.42951,runs/multiseed/ssl_balanced/FracAtlas10_seed42/20261207_145302-B22C-a86248dd676c4bae43a62412237f4900/checkpoints/epoch_0004.pt
+FracAtlas10_seed123,10,123,13,0.12192,0.11393,0.09732,0.31331,0.21903,0.08618,0.30396,runs/multiseed/ssl_balanced/FracAtlas10_seed123/20261207_153106-6MXT-b442c4fb60a026e085b726e287c11b72/checkpoints/epoch_0012.pt
+FracAtlas10_seed340,10,340,5,0.12363,0.05765,0.04088,0.32719,0.23204,0.05952,0.44156,runs/multiseed/ssl_balanced/FracAtlas10_seed340/20261207_153849-VGOA-9c21271348b8279175fdc0b8b5db6a59/checkpoints/epoch_0004.pt
+FracAtlas10_seed1337,10,1337,6,0.12225,0.07277,0.05612,0.31121,0.2167,0.06812,0.35866,runs/multiseed/ssl_balanced/FracAtlas10_seed1337/20261207_155815-OWOL-70b4e8fbe0bd6fe34faaa8bcfdd9b161/checkpoints/epoch_0005.pt
+FracAtlas10_seed2026,10,2026,3,0.12647,0.05508,0.03748,0.31263,0.21275,0.05768,0.46686,runs/multiseed/ssl_balanced/FracAtlas10_seed2026/20261207_161947-DYIU-b513c03b5edb28da3b90ff1676f30356/checkpoints/epoch_0002.pt
+FracAtlas20_seed42,20,42,3,0.11442,0.06812,0.05032,0.36813,0.26709,0.07636,0.43163,runs/multiseed/ssl_balanced/FracAtlas20_seed42/20261207_145257-KD89-c7cd60386126057f738a4470bae9221e/checkpoints/epoch_0002.pt
+FracAtlas20_seed123,20,123,7,0.11566,0.06408,0.04698,0.35445,0.25739,0.07583,0.47565,runs/multiseed/ssl_balanced/FracAtlas20_seed123/20261207_145258-2H3Y-59a1824f51d3ca60ee2378e7dbc02b13/checkpoints/epoch_0006.pt
+FracAtlas20_seed340,20,340,6,0.11192,0.08951,0.07179,0.36916,0.26859,0.07773,0.40359,runs/multiseed/ssl_balanced/FracAtlas20_seed340/20261207_155729-A34S-ccfe8a734544db5ef9ce8f72a6b56488/checkpoints/epoch_0005.pt
+FracAtlas20_seed1337,20,1337,9,0.11038,0.11617,0.09767,0.36308,0.25809,0.10597,0.4127,runs/multiseed/ssl_balanced/FracAtlas20_seed1337/20261207_155812-JG68-77376ead6fad7ca5b81dffd9dac184e4/checkpoints/epoch_0008.pt
+FracAtlas20_seed2026,20,2026,2,0.11659,0.06399,0.04462,0.3632,0.25324,0.07187,0.53897,runs/multiseed/ssl_balanced/FracAtlas20_seed2026/20261207_155812-KSQE-358301adfd59c7df5208058023d540d3/checkpoints/epoch_0001.pt
+FracAtlas30_seed42,30,42,1,0.11786,0.06451,0.04497,0.36618,0.25522,0.05994,0.54359,runs/multiseed/ssl_balanced/FracAtlas30_seed42/20261207_145254-OCXL-08a637dcdd4eca2aa88059dd078977c5/checkpoints/epoch_0000.pt
+FracAtlas30_seed123,30,123,10,0.10713,0.07384,0.05497,0.38206,0.27497,0.11767,0.48949,runs/multiseed/ssl_balanced/FracAtlas30_seed123/20261207_173937-UAEA-2a48985c75ccbab0906b554fc575df44/checkpoints/epoch_0009.pt
+FracAtlas30_seed340,30,340,1,0.11464,0.06538,0.04565,0.37107,0.25913,0.06554,0.50697,runs/multiseed/ssl_balanced/FracAtlas30_seed340/20261207_174515-I394-aa53b0e6ce35cb7487b954e36c6f8b44/checkpoints/epoch_0000.pt
+FracAtlas30_seed1337,30,1337,1,0.11616,0.06532,0.04573,0.37077,0.25955,0.0652,0.55027,runs/multiseed/ssl_balanced/FracAtlas30_seed1337/20261207_173149-9N9I-624cf611c69f850cbb534b4597554d47/checkpoints/epoch_0000.pt
+FracAtlas30_seed2026,30,2026,11,0.11081,0.08521,0.06809,0.36328,0.26612,0.11143,0.36896,runs/multiseed/ssl_balanced/FracAtlas30_seed2026/20261207_165402-YM41-2abe1564d2ad81514eb716a108430f20/checkpoints/epoch_0010.pt

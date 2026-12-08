@@ -1,0 +1,225 @@
+FracAtlas10_seed42:
+  ratio: 10
+  seed: 42
+  epoch: 7
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas10_seed42/20261207_145302-39LT-989c1ca4389ff3903de1ea660a168904/checkpoints/epoch_0006.pt
+  expected_val_dice: 0.34659
+  validation_metrics:
+    loss: 0.11479
+    dice: 0.07085
+    iou: 0.05395
+    positive_dice: 0.34659
+    positive_iou: 0.25069
+    precision: 0.08888
+    recall: 0.39003
+  log: output_logs/flexray_multiseed_1303224_0.log
+FracAtlas10_seed123:
+  ratio: 10
+  seed: 123
+  epoch: 8
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas10_seed123/20261207_145424-N821-ec1c3e08ceb22c7ccab2115cdba98d45/checkpoints/epoch_0007.pt
+  expected_val_dice: 0.32462
+  validation_metrics:
+    loss: 0.12042
+    dice: 0.06045
+    iou: 0.04362
+    positive_dice: 0.32462
+    positive_iou: 0.22907
+    precision: 0.07986
+    recall: 0.40208
+  log: output_logs/flexray_multiseed_1303224_3.log
+FracAtlas10_seed340:
+  ratio: 10
+  seed: 340
+  epoch: 2
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas10_seed340/20261207_153204-1INX-16a895542d2a2e7678a00bd5bdf13119/checkpoints/epoch_0001.pt
+  expected_val_dice: 0.33588
+  validation_metrics:
+    loss: 0.12196
+    dice: 0.05918
+    iou: 0.04128
+    positive_dice: 0.33588
+    positive_iou: 0.23431
+    precision: 0.05921
+    recall: 0.45092
+  log: output_logs/flexray_multiseed_1303224_9.log
+FracAtlas10_seed1337:
+  ratio: 10
+  seed: 1337
+  epoch: 13
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas10_seed1337/20261207_155814-3T39-5c5e4ad7697163b3fc76fdddc12bc619/checkpoints/epoch_0012.pt
+  expected_val_dice: 0.32236
+  validation_metrics:
+    loss: 0.11716
+    dice: 0.1041
+    iou: 0.08746
+    positive_dice: 0.32236
+    positive_iou: 0.22787
+    precision: 0.11466
+    recall: 0.34238
+  log: output_logs/flexray_multiseed_1303224_12.log
+FracAtlas10_seed2026:
+  ratio: 10
+  seed: 2026
+  epoch: 8
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas10_seed2026/20261207_151337-EMMX-6d7c403bacf88fd6db183ce19961899a/checkpoints/epoch_0007.pt
+  expected_val_dice: 0.32201
+  validation_metrics:
+    loss: 0.12074
+    dice: 0.06163
+    iou: 0.0444
+    positive_dice: 0.32201
+    positive_iou: 0.22425
+    precision: 0.07601
+    recall: 0.3773
+  log: output_logs/flexray_multiseed_1303224_6.log
+FracAtlas20_seed42:
+  ratio: 20
+  seed: 42
+  epoch: 2
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas20_seed42/20261207_145402-3R5A-739b0b81ac9f05aa338e5308642ef110/checkpoints/epoch_0001.pt
+  expected_val_dice: 0.37583
+  validation_metrics:
+    loss: 0.11376
+    dice: 0.06622
+    iou: 0.04717
+    positive_dice: 0.37583
+    positive_iou: 0.26771
+    precision: 0.07672
+    recall: 0.49837
+  log: output_logs/flexray_multiseed_1303224_1.log
+FracAtlas20_seed123:
+  ratio: 20
+  seed: 123
+  epoch: 12
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas20_seed123/20261207_145507-F2T4-91746b5b0df68fe3ae2076d7750be665/checkpoints/epoch_0011.pt
+  expected_val_dice: 0.37034
+  validation_metrics:
+    loss: 0.10928
+    dice: 0.10114
+    iou: 0.08366
+    positive_dice: 0.37034
+    positive_iou: 0.27117
+    precision: 0.11014
+    recall: 0.4059
+  log: output_logs/flexray_multiseed_1303224_4.log
+FracAtlas20_seed340:
+  ratio: 20
+  seed: 340
+  epoch: 1
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas20_seed340/20261207_153950-17S6-675c0f8ce4c2e25dca66b468c0a7f069/checkpoints/epoch_0000.pt
+  expected_val_dice: 0.36123
+  validation_metrics:
+    loss: 0.11764
+    dice: 0.06527
+    iou: 0.04647
+    positive_dice: 0.36123
+    positive_iou: 0.25453
+    precision: 0.0703
+    recall: 0.52958
+  log: output_logs/flexray_multiseed_1303224_10.log
+FracAtlas20_seed1337:
+  ratio: 20
+  seed: 1337
+  epoch: 9
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas20_seed1337/20261207_155925-XYA1-a7608140950dedeac0f3b5df195b0944/checkpoints/epoch_0008.pt
+  expected_val_dice: 0.39496
+  validation_metrics:
+    loss: 0.10609
+    dice: 0.07448
+    iou: 0.05616
+    positive_dice: 0.39496
+    positive_iou: 0.29096
+    precision: 0.10113
+    recall: 0.49957
+  log: output_logs/flexray_multiseed_1303224_13.log
+FracAtlas20_seed2026:
+  ratio: 20
+  seed: 2026
+  epoch: 3
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas20_seed2026/20261207_152756-U320-5789887494616ef4b4d367b1f9acb664/checkpoints/epoch_0002.pt
+  expected_val_dice: 0.37942
+  validation_metrics:
+    loss: 0.1096
+    dice: 0.07827
+    iou: 0.05865
+    positive_dice: 0.37942
+    positive_iou: 0.2681
+    precision: 0.09765
+    recall: 0.45626
+  log: output_logs/flexray_multiseed_1303224_7.log
+FracAtlas30_seed42:
+  ratio: 30
+  seed: 42
+  epoch: 4
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas30_seed42/20261207_145428-47DX-35686ef2be3826610a3bb2b62815ac43/checkpoints/epoch_0003.pt
+  expected_val_dice: 0.36305
+  validation_metrics:
+    loss: 0.11237
+    dice: 0.06723
+    iou: 0.04924
+    positive_dice: 0.36305
+    positive_iou: 0.26099
+    precision: 0.09629
+    recall: 0.40345
+  log: output_logs/flexray_multiseed_1303224_2.log
+FracAtlas30_seed123:
+  ratio: 30
+  seed: 123
+  epoch: 1
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas30_seed123/20261207_162545-I4DK-0286f5cab964e7580affbf3c4ff343e6/checkpoints/epoch_0000.pt
+  expected_val_dice: 0.3914
+  validation_metrics:
+    loss: 0.10869
+    dice: 0.07548
+    iou: 0.05584
+    positive_dice: 0.3914
+    positive_iou: 0.27991
+    precision: 0.08861
+    recall: 0.54728
+  log: output_logs/flexray_multiseed_1303444_5.log
+FracAtlas30_seed340:
+  ratio: 30
+  seed: 340
+  epoch: 18
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas30_seed340/20261207_165926-23JP-a8416461ad7a946f942c57a944f03625/checkpoints/epoch_0017.pt
+  expected_val_dice: 0.37369
+  validation_metrics:
+    loss: 0.10575
+    dice: 0.14251
+    iou: 0.12571
+    positive_dice: 0.37369
+    positive_iou: 0.27835
+    precision: 0.17599
+    recall: 0.36962
+  log: output_logs/flexray_multiseed_1303505_11.log
+FracAtlas30_seed1337:
+  ratio: 30
+  seed: 1337
+  epoch: 1
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas30_seed1337/20261207_170931-QXM8-c9934da727e4afae470388d48e06f5b0/checkpoints/epoch_0000.pt
+  expected_val_dice: 0.38506
+  validation_metrics:
+    loss: 0.10852
+    dice: 0.06784
+    iou: 0.04824
+    positive_dice: 0.38506
+    positive_iou: 0.27383
+    precision: 0.08532
+    recall: 0.46728
+  log: output_logs/flexray_multiseed_1303505_14.log
+FracAtlas30_seed2026:
+  ratio: 30
+  seed: 2026
+  epoch: 12
+  checkpoint: runs/multiseed/ssl_partial/FracAtlas30_seed2026/20261207_160944-087D-49907f856dde8c87fcaab241aa7c4efe/checkpoints/epoch_0011.pt
+  expected_val_dice: 0.3824
+  validation_metrics:
+    loss: 0.1064
+    dice: 0.08042
+    iou: 0.06253
+    positive_dice: 0.3824
+    positive_iou: 0.28084
+    precision: 0.11634
+    recall: 0.37002
+  log: output_logs/flexray_multiseed_1303427_8.log

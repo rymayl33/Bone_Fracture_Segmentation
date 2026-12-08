@@ -16,8 +16,12 @@ source ~/flexray_env/bin/activate
 
 cd ~/Bone_Fracture_Segmentation
 
-export PYTHONPATH="$PWD/common:$PWD:$PWD/experiments/ssl_standard:${PYTHONPATH:-}"
+mkdir -p output_logs
+
+export PYTHONPATH="$PWD/common:$PWD:$PWD/experiments/ssl_standard:$PWD/experiments/ssl_balanced:$PWD/experiments/ssl_partial:${PYTHONPATH:-}"
+
 export PYTHONUNBUFFERED=1
+export PYTHONFAULTHANDLER=1
 
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1

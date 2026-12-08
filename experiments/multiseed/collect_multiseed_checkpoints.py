@@ -16,6 +16,8 @@ parser.add_argument(
         "supervised",
         "supervised_control",
         "ssl_standard",
+        "ssl_balanced",
+        "ssl_partial",
     ],
 )
 args = parser.parse_args()

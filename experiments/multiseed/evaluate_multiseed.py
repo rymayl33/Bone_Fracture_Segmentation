@@ -7,17 +7,35 @@ ROOT = Path.cwd().resolve()
 
 sys.path.insert(0, str(ROOT / "experiments/grid_search"))
 sys.path.insert(0, str(ROOT / "experiments/ssl_standard"))
+sys.path.insert(0, str(ROOT / "experiments/ssl_balanced"))
+sys.path.insert(0, str(ROOT / "experiments/ssl_partial"))
 
 import evaluate_grid_search as grid
 
 from fracture_ssl_experiment import FractureSSLExperiment
+from fracture_ssl_balanced_experiment import FractureBalancedSSLExperiment
+from fracture_ssl_partial_experiment import FracturePartialSSLExperiment
 
 
-# Reuse the existing threshold accumulation methods,
-# but use the SSL experiment class for SSL checkpoints.
+# Reuse the existing threshold evaluation methods.
+
 class SSLThresholdEvaluationExperiment(
     grid.ThresholdEvaluationExperiment,
     FractureSSLExperiment,
+):
+    pass
+
+
+class BalancedSSLThresholdEvaluationExperiment(
+    grid.ThresholdEvaluationExperiment,
+    FractureBalancedSSLExperiment,
+):
+    pass
+
+
+class PartialSSLThresholdEvaluationExperiment(
+    grid.ThresholdEvaluationExperiment,
+    FracturePartialSSLExperiment,
 ):
     pass
 
@@ -26,7 +44,17 @@ METHODS = [
     "supervised",
     "supervised_control",
     "ssl_standard",
+    "ssl_balanced",
+    "ssl_partial",
 ]
+
+EXPERIMENT_CLASSES = {
+    "supervised": grid.ThresholdEvaluationExperiment,
+    "supervised_control": grid.ThresholdEvaluationExperiment,
+    "ssl_standard": SSLThresholdEvaluationExperiment,
+    "ssl_balanced": BalancedSSLThresholdEvaluationExperiment,
+    "ssl_partial": PartialSSLThresholdEvaluationExperiment,
+}
 
 RESULTS = ROOT / "results/multiseed"
 OUTPUT = RESULTS / "evaluation"
@@ -42,12 +70,16 @@ def get_runs():
             checkpoints = yaml.safe_load(f)
 
         expected = 20 if method == "supervised" else 15
-        assert len(checkpoints) == expected
+
+        assert len(checkpoints) == expected, (
+            f"{method}: expected {expected} checkpoints, "
+            f"found {len(checkpoints)}"
+        )
 
         for run_name, info in checkpoints.items():
             runs.append((method, run_name, info))
 
-    assert len(runs) == 50
+    assert len(runs) == 80
 
     return runs
 
@@ -58,6 +90,8 @@ def main():
     args = parser.parse_args()
 
     runs = get_runs()
+
+    assert 0 <= args.task_id < len(runs)
 
     method, run_name, info = runs[args.task_id]
 
@@ -73,14 +107,17 @@ def main():
     print(f"Ratio: {ratio}")
     print(f"Seed: {seed}")
 
-    # Override the dataset name in the existing evaluator.
+    # Avoid repeating successful evaluations.
+    if (output_dir / "SUCCESS").is_file():
+        print("Evaluation already completed. Skipping.")
+        return
+
+    # Override dataset name and experiment class.
     grid.DATASET_NAME = f"FracAtlas{ratio}"
 
-    # Use the correct experiment class for SSL checkpoints.
-    if method == "ssl_standard":
-        grid.ThresholdEvaluationExperiment = (
-            SSLThresholdEvaluationExperiment
-        )
+    grid.ThresholdEvaluationExperiment = (
+        EXPERIMENT_CLASSES[method]
+    )
 
     validation, selections, test = grid.evaluate(
         run_name,
